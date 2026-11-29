@@ -26,7 +26,7 @@
 
 // Media type — verified against the OpenAPI (resources are JSON:API).
 const ACCEPT = 'application/vnd.api+json';
-const USER_AGENT = '@omadia/agent-laravel-cloud (read-only ops copilot)';
+const USER_AGENT = '@idaria/agent-laravel-cloud (read-only ops copilot)';
 
 // Follow at most this many JSON:API pages per list call (FR-H2). Beyond it,
 // the result is returned `truncated: true` rather than fanned out unbounded.

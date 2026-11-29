@@ -6,7 +6,7 @@ import { createToolkit } from './toolkit.js';
 import { createAdminRouter } from './routes/status.js';
 import type { PluginContext } from './types.js';
 
-export const AGENT_ID = '@omadia/agent-laravel-cloud' as const;
+export const AGENT_ID = '@idaria/agent-laravel-cloud' as const;
 
 const BASE_URL = 'https://cloud.laravel.com/api';
 /** Per-request ceiling for tool calls (logs/metrics can be slow upstream). */

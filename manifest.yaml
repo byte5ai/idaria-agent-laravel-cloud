@@ -1,9 +1,9 @@
 schema_version: "1"
 
 # ===========================================================================
-# @omadia/agent-laravel-cloud — read-only Laravel Cloud integration
+# @idaria/agent-laravel-cloud — read-only Laravel Cloud integration
 # ---------------------------------------------------------------------------
-# Spec:  specs/006-laravel-cloud-plugin/spec.md (in the omadia monorepo)
+# Spec:  specs/006-laravel-cloud-plugin/spec.md (in the idaria monorepo)
 # API:   https://cloud.laravel.com/api  (OpenAPI: /api-docs/api.json)
 # NOTE:  v1 is READ-ONLY. There is no mutating capability here by design — the
 #        Laravel Cloud API token is un-scopable god-mode over production infra,
@@ -11,11 +11,11 @@ schema_version: "1"
 # ===========================================================================
 
 identity:
-  id: "@omadia/agent-laravel-cloud"
+  id: "@idaria/agent-laravel-cloud"
   kind: "integration"
   domain: "laravel.cloud"
   name: "Laravel Cloud"
-  version: "0.2.0"
+  version: "0.3.0"
   description: >
     Read-only Laravel Cloud integration: deployment status & history,
     environment / instance health, metrics, runtime & deploy logs, resource
@@ -23,7 +23,7 @@ identity:
     Cannot deploy, run commands, scale, or change anything.
   authors:
     - name: "byte5 GmbH"
-      url: "https://omadia.ai"
+      url: "https://idaria.ai"
   license: "MIT"
   categories:
     - "infrastructure"
@@ -309,7 +309,7 @@ agent_templates:
       - Cite concrete fields (status, commit hash, timestamps, counts). Be
         concise and technical. Report tool errors honestly.
     capabilities:
-      - "@omadia/agent-laravel-cloud"
+      - "@idaria/agent-laravel-cloud"
 
   - id: "laravel-cloud-ops-de"
     name: "Laravel-Cloud-Betrieb"
@@ -343,7 +343,7 @@ agent_templates:
       - Nenne konkrete Felder (Status, Commit-Hash, Zeitstempel, Zahlen).
         Sei knapp und technisch. Melde Tool-Fehler ehrlich.
     capabilities:
-      - "@omadia/agent-laravel-cloud"
+      - "@idaria/agent-laravel-cloud"
 
 integrations: []
 
