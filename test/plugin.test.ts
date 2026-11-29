@@ -12,7 +12,7 @@ function fakeCtx(registered: NativeToolSpec[], disposed: string[]): PluginContex
     headers: { 'content-type': 'application/vnd.api+json' },
   });
   return {
-    agentId: '@omadia/agent-laravel-cloud',
+    agentId: '@idaria/agent-laravel-cloud',
     secrets: { require: async () => 'tok', get: async () => 'tok', keys: async () => [] },
     config: { get: () => undefined, require: () => undefined as never },
     services: { get: () => undefined, has: () => false, provide: () => () => {} },

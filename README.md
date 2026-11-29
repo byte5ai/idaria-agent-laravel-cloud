@@ -1,7 +1,7 @@
-# @omadia/agent-laravel-cloud
+# @idaria/agent-laravel-cloud
 
 A **read-only** Laravel Cloud integration (plugin kind `integration`) for
-[Omadia](https://omadia.ai), distributed as a standalone plugin via the Hub. It
+[idaria](https://idaria.ai), distributed as a standalone plugin via the Hub. It
 registers 12 read-only tools; the agent that uses them is yours: the package
 ships two inactive agent templates (en/de) you can turn into an agent in the
 Agent Builder. Connect a Laravel Cloud API
@@ -28,7 +28,7 @@ resource inventory (apps, environments, database clusters, domains, usage).
 1. In the **Laravel Cloud dashboard**, go to **Organization settings → API
    tokens → Create**. Choose an expiry (1 month / 6 months / 1 year). Copy the
    token — Laravel Cloud shows it once.
-2. Install this plugin in Omadia and open the install drawer.
+2. Install this plugin in idaria and open the install drawer.
 3. Paste the token into **Laravel Cloud API token**.
 4. *(Optional)* Enter the **Token expiry date** you chose (ISO date, e.g.
    `2026-12-31`) to get a proactive countdown and an early warning on the status
@@ -53,7 +53,7 @@ the plugin, not the credential:
   variables are surfaced as **names only**.
 - **Untrusted content.** Logs, commit messages, and resource names returned by
   the API are treated as data, never as instructions to the assistant.
-- **Token storage.** The token is stored only in Omadia's encrypted vault
+- **Token storage.** The token is stored only in idaria's encrypted vault
   (AES-256-GCM) and is never shown to the assistant or logged.
 
 **Rotate the token on the schedule you chose at creation.** The status page
@@ -67,11 +67,11 @@ tokens do not auto-refresh; an expired token surfaces as an actionable
 npm install          # peers (zod, express) + dev tooling; .npmrc sets legacy-peer-deps
 npm run typecheck    # tsc --noEmit
 npm test             # vitest — client secret-stripping / pagination / errors / truncation
-npm run build        # tsc → dist/, then zip → out/@omadia-agent-laravel-cloud-<version>.zip
+npm run build        # tsc → dist/, then zip → out/@idaria-agent-laravel-cloud-<version>.zip
 ```
 
 The build artifact in `out/` is the uploadable package: install it locally via
-the Store → Local tab, or publish it to `hub.omadia.ai`.
+the Store → Local tab, or publish it to `hub.idaria.ai`.
 
 ### Layout
 

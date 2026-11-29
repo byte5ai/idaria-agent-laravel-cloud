@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+Product rename to idaria (ADR-0362).
+
+<!-- rebrand-keep:start -->
+- Plugin id `@omadia/agent-laravel-cloud` is now `@idaria/agent-laravel-cloud`. Installed instances are carried over by the one-time instance migration.
+<!-- rebrand-keep:end -->
+- The `User-Agent` sent to the Laravel Cloud API names the new id; it is not stored anywhere.
+- No stored state of the plugin carries the old brand (the API token lives in the plugin's vault scope, which follows the id via the instance migration).
+
 ## 0.2.0
 
 Migration off the retired plugin kind `agent` (spec 2042 §5.10, ADR-0014).
