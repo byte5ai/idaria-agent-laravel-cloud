@@ -13,7 +13,7 @@ const BASE_URL = 'https://cloud.laravel.com/api';
 const REQUEST_TIMEOUT_MS = 20_000;
 /** Soft budget for the activate() self-test so we stay under the 10s limit. */
 const SELF_TEST_BUDGET_MS = 8_000;
-/** Warn the operator this many days before the token's chosen expiry. */
+/** Warn the administrator this many days before the token's chosen expiry. */
 const EXPIRY_WARN_DAYS = 14;
 
 /**
@@ -21,10 +21,10 @@ const EXPIRY_WARN_DAYS = 14;
  *   - activate(ctx): 10s budget — self-test is ONE GET, no full crawl.
  *   - every toolkit tool is registered via `ctx.tools.register`
  *     (`registerTools.ts`); the kernel offers the tools to the agents the
- *     operator granted this plugin to.
+ *     administrator granted this plugin to.
  *   - close(): 5s budget — unregister the tools, release the route mount.
- *   - No persona, no system prompt, no model loop and no own LLM client; the
- *     former persona ships as `agent_templates` in manifest.yaml.
+ *   - No personality, no system prompt, no model loop and no own model client; the
+ *     former personality ships as `agent_templates` in manifest.yaml.
  */
 export interface PluginHandle {
   close(): Promise<void>;
