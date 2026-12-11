@@ -5,7 +5,7 @@
 - Texts use the words of the binding glossary (`docs/terminology.md` in
   `byte5ai/idaria`): administrator, personality, model, kernel, secret. Prose
   only (README, comments, the status page, the German agent template); no
-  code name, manifest key or tool id changed.
+  code name, manifest key or tool id changed. The README names the idaria Hub.
 
 ## 0.3.0
 

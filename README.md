@@ -1,7 +1,7 @@
 # @idaria/agent-laravel-cloud
 
 A **read-only** Laravel Cloud integration (plugin kind `integration`) for
-[idaria](https://idaria.ai), distributed as a standalone plugin via the Hub. It
+[idaria](https://idaria.ai), distributed as a standalone plugin via the idaria Hub. It
 registers 12 read-only tools; the agent that uses them is yours: the package
 ships two inactive agent templates (en/de) you can turn into an agent in the
 Agent Builder. Connect a Laravel Cloud API
