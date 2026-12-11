@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Texts use the words of the binding glossary (`docs/terminology.md` in
+  `byte5ai/idaria`): administrator, personality, model, kernel, secret. Prose
+  only (README, comments, the status page, the German agent template); no
+  code name, manifest key or tool id changed.
+
 ## 0.3.0
 
 Product rename to idaria (ADR-0362).

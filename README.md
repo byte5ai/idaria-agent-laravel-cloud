@@ -42,7 +42,7 @@ resource inventory (apps, environments, database clusters, domains, usage).
 The Laravel Cloud API token is **account-wide** — it is not scopable to
 read-only or to a single application, and it grants full control over your
 production infrastructure. Because of that, every safety property here lives in
-the plugin, not the credential:
+the plugin, not the secret:
 
 - **Read-only.** There is no mutating tool in this package. The HTTP client only
   ever issues `GET`. To deploy, run, scale, or delete, use the Laravel Cloud
@@ -78,12 +78,12 @@ the Store → Local tab, or publish it to `hub.idaria.ai`.
 | Path | Purpose |
 |---|---|
 | `manifest.yaml` | Declarative plugin definition (schema v1); 12 read-only capabilities (`side_effects: read`) and the `agent_templates`. |
-| `client.ts` | LLM-free Laravel Cloud HTTP client — pagination, secret-stripping, error mapping. Unit-tested. |
+| `client.ts` | Model-free Laravel Cloud HTTP client — pagination, secret-stripping, error mapping. Unit-tested. |
 | `toolkit.ts` | The 12 read-only tools (Zod inputs → client calls). |
 | `registerTools.ts` | Registers every tool via `ctx.tools.register`. |
 | `routes/status.ts` | Admin status-page router (`/api/laravel-cloud/admin`). |
 | `plugin.ts` | `activate()` returns `{ close }` — client construction, self-test, tool registration, route mount. |
-| `assets/admin-ui/index.html` | Single-file operator status page. |
+| `assets/admin-ui/index.html` | Single-file administrator status page. |
 | `types.ts` | Local `PluginContext` duplicate (the package compiles standalone). |
 
 All runtime HTTP goes through `ctx.http.fetch` (platform outbound allow-list +

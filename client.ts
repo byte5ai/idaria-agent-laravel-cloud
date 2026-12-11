@@ -12,9 +12,9 @@
  *   - Every response passes through `sanitize()` before it is returned, so no
  *     secret material (env-variable VALUES, DB credentials, storage-key
  *     secrets, any password / secret / token field) can reach the caller —
- *     and therefore never reaches the LLM. This is the whole safety story:
+ *     and therefore never reaches the model. This is the whole safety story:
  *     the Laravel Cloud token is un-scopable god-mode, so the plugin, not the
- *     credential, is the only line of defense.
+ *     secret, is the only line of defense.
  *
  * OUTPUT SHAPE (see spec 006, FR-T3):
  *   - Results are FLAT records (scalars + scalar-arrays), NOT JSON:API
