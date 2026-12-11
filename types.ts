@@ -49,8 +49,6 @@ export interface PluginContext {
   /** Tool runtime (spec 2042 §5.10): register every tool with the kernel.
    *  `register` returns a dispose handle that close() MUST invoke. */
   readonly tools: ToolsAccessor;
-
-  readonly subAgent?: SubAgentAccessor;
   readonly knowledgeGraph?: KnowledgeGraphAccessor;
   readonly llm?: LlmAccessor;
   readonly flows?: FlowsAccessor;
@@ -141,12 +139,6 @@ export interface UiRouteDescriptorInput {
  *  throw `HttpForbiddenError`, rate-limit breaches throw `HttpRateLimitError`. */
 export interface HttpAccessor {
   fetch(url: string, init?: RequestInit): Promise<Response>;
-}
-
-export interface SubAgentAccessor {
-  ask(targetAgentId: string, question: string): Promise<string>;
-  has(targetAgentId: string): boolean;
-  list(): readonly string[];
 }
 
 export interface LlmCompleteRequest {

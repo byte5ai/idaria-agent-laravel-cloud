@@ -15,7 +15,7 @@ identity:
   kind: "integration"
   domain: "laravel.cloud"
   name: "Laravel Cloud"
-  version: "0.3.0"
+  version: "0.4.0"
   description: >
     Read-only Laravel Cloud integration: deployment status & history,
     environment / instance health, metrics, runtime & deploy logs, resource
@@ -29,7 +29,9 @@ identity:
     - "infrastructure"
 
 compat:
-  core: ">=1.78.0 <2.0"
+  # 2.x: the kernel's glossary code names (byte5ai/idaria#2978, plugin-api 2.0.0).
+  # A 1.x kernel refuses this package; a 2.x kernel refuses a range that ends below 2.
+  core: ">=2.0 <3.0"
   node: ">=20"
 
 # One token = one Laravel Cloud organization = one install. Two instances would
