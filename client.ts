@@ -1,7 +1,7 @@
 /**
  * Laravel Cloud API client — read-only.
  *
- * Pure business logic against https://cloud.laravel.com/api. No LLM/Zod code
+ * Pure business logic against https://cloud.laravel.com/api. No model/Zod code
  * here (that lives in toolkit.ts) so the client is unit-testable with a mocked
  * fetch. Every request goes through an injected `httpFetch` (the platform's
  * `ctx.http.fetch`: outbound allow-list + SSRF guard + 60 req/min bucket) —

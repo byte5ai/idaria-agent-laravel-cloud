@@ -1,5 +1,5 @@
 /**
- * Structurally compatible with middleware/src/platform/pluginContext.ts —
+ * Structurally compatible with kernel/packages/plugin-api/src/pluginContext.ts —
  * deliberately duplicated so the package compiles standalone WITHOUT a
  * cross-import. Precondition for the zip-upload flow: the package must not
  * reference anything outside its own tree.
