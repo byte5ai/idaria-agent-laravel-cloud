@@ -53,7 +53,7 @@ export interface PluginContext {
   readonly llm?: LlmAccessor;
   readonly flows?: FlowsAccessor;
 
-  /** Administrator-facing action status. The admin UI renders it as a badge on
+  /** Administrator-facing action status. idaria Admin renders it as a badge on
    *  the plugin card + a banner on the detail page, clearing on `ok`. Always
    *  present; re-report on `activate()` (in-memory, self-heals on restart). */
   readonly status: StatusAccessor;
