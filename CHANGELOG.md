@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Breaking: follows the kernel's glossary code names (byte5ai/idaria#2978). `compat.core` is `>=2.0 <3.0`, so this version installs only on idaria kernel 2.x; a 1.x kernel refuses it. The local copy of the plugin context (`types.ts`) no longer carries `subAgent` / `SubAgentAccessor`; the kernel removed that accessor. No tool, key or behaviour changed.
+- Texts use the words of the binding glossary (`docs/terminology.md` in
+  `byte5ai/idaria`): administrator, personality, model, kernel, secret. These
+  text changes touch prose only (README, comments, the status page, the German
+  agent template); no manifest key or tool id changed. The README names the idaria Hub.
+
 ## 0.3.0
 
 Product rename to idaria (ADR-0362).

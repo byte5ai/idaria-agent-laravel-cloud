@@ -52,7 +52,7 @@ describe('capability plugin shape', () => {
     }
   });
 
-  it('is no longer a persona-bearing agent plugin', () => {
+  it('is no longer a personality-bearing agent plugin', () => {
     expect(manifest).toContain('kind: "integration"');
     expect(manifest).not.toMatch(/kind: "agent"/);
     expect(manifest).not.toContain('prompt_partial');

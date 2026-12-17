@@ -1,5 +1,5 @@
 /**
- * Structurally compatible with middleware/src/platform/pluginContext.ts —
+ * Structurally compatible with kernel/packages/plugin-api/src/pluginContext.ts —
  * deliberately duplicated so the package compiles standalone WITHOUT a
  * cross-import. Precondition for the zip-upload flow: the package must not
  * reference anything outside its own tree.
@@ -22,7 +22,7 @@ export interface PluginContext {
     require<T = unknown>(key: string): T;
     set?(key: string, value: unknown): Promise<void>;
   };
-  /** Cross-plugin service registry (unused by this self-contained agent). */
+  /** Cross-plugin service registry (unused by this self-contained plugin). */
   readonly services: {
     get<T>(name: string): T | undefined;
     has(name: string): boolean;
@@ -49,13 +49,11 @@ export interface PluginContext {
   /** Tool runtime (spec 2042 §5.10): register every tool with the kernel.
    *  `register` returns a dispose handle that close() MUST invoke. */
   readonly tools: ToolsAccessor;
-
-  readonly subAgent?: SubAgentAccessor;
   readonly knowledgeGraph?: KnowledgeGraphAccessor;
   readonly llm?: LlmAccessor;
   readonly flows?: FlowsAccessor;
 
-  /** Operator-facing action status. The admin UI renders it as a badge on
+  /** Administrator-facing action status. idaria Admin renders it as a badge on
    *  the plugin card + a banner on the detail page, clearing on `ok`. Always
    *  present; re-report on `activate()` (in-memory, self-heals on restart). */
   readonly status: StatusAccessor;
@@ -141,12 +139,6 @@ export interface UiRouteDescriptorInput {
  *  throw `HttpForbiddenError`, rate-limit breaches throw `HttpRateLimitError`. */
 export interface HttpAccessor {
   fetch(url: string, init?: RequestInit): Promise<Response>;
-}
-
-export interface SubAgentAccessor {
-  ask(targetAgentId: string, question: string): Promise<string>;
-  has(targetAgentId: string): boolean;
-  list(): readonly string[];
 }
 
 export interface LlmCompleteRequest {

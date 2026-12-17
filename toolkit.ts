@@ -5,7 +5,7 @@ import type { LaravelCloudClient, MetricPeriod } from './client.js';
  * Toolkit = read-only capability → executable handler with a Zod input schema.
  *
  * `registerTools.ts` registers every tool with the kernel's tool runtime under
- * its `id` (the tool name, unique instance-wide). The former persona's tool
+ * its `id` (the tool name, unique instance-wide). The former personality's tool
  * knowledge (how resources nest, untrusted content, no secrets) lives in these
  * descriptions and in `playbook.when_to_use`, because a capability plugin has
  * no system prompt of its own.

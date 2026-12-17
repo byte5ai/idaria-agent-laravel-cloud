@@ -6,8 +6,8 @@ import type { NativeToolSpec, PluginContext } from './types.js';
 /**
  * Tool-runtime contract (spec 2042 §5.10, ADR-0014): a capability plugin
  * registers each tool with the kernel via `ctx.tools.register(spec, handler)`.
- * The kernel offers the tools to the agents the operator granted this plugin
- * to; the calling agent decides when to use them. The plugin has no persona,
+ * The kernel offers the tools to the agents the administrator granted this plugin
+ * to; the calling agent decides when to use them. The plugin has no personality,
  * no system prompt and no model loop of its own.
  *
  * The input schema is derived from each tool's Zod schema (zod v4
